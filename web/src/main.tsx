@@ -3,10 +3,11 @@ import { createRoot } from "react-dom/client";
 import { ArrowLeft, ArrowRight, LockKeyhole } from "lucide-react";
 import "@fontsource-variable/inter";
 import "./style.css";
-import { api, date, type Session } from "./api";
-import { DriverReport, ShopReply } from "./Public";
-import { Board } from "./Board";
-import { Brand } from "./Brand";
+import { api, date, type Session } from "./shared/api";
+import { DriverReport } from "./driver/DriverReport";
+import { ShopReply } from "./shop/ShopReply";
+import { Board } from "./owner/Board";
+import { Brand } from "./shared/Brand";
 import { ticketLink, useRoute } from "./navigation";
 
 function App() {
