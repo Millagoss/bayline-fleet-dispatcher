@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bayline · Connect Google</title>
+  <style>
+    * { box-sizing: border-box }
+    body { font: 15px/1.55 system-ui, sans-serif; margin: 0; background:#f3f7f6; color:#173a36 }
+    main { max-width:720px; margin:36px auto; padding:0 20px }
+    header { display:flex; justify-content:space-between; align-items:center; font-weight:750; font-size:21px }
+    small { color:#576c6a; font-weight:500; font-size:13px }
+    form { background:white; padding:22px; border:1px solid #d5e4e1; border-radius:14px; margin:16px 0 }
+    h1 { font-size:28px; letter-spacing:-.7px; margin:24px 0 6px }
+    h2 { font-size:19px; margin:0 0 8px }
+    p { margin:6px 0 12px }
+    a { color:#036456; font-weight:600 }
+    ol { padding-left:21px }
+    li { padding:3px 0 }
+    button { background:#076e5d; color:white; font:inherit; font-weight:620; padding:10px 15px; border:none; border-radius:8px; cursor:pointer }
+    button:disabled { opacity:.6; cursor:wait }
+    input[type=password], input[type=file] { padding:10px; width:100%; font:inherit; border:1px solid #b3c5c2; border-radius:8px; margin:6px 0 12px }
+    input[type=checkbox] { accent-color:#076e5d }
+    label { display:block; margin:10px 0 }
+    output { display:block; font-weight:600; margin-top:10px; color:#036456 }
+    .error { color:#9c3c1d }
+    [hidden] { display:none }
+  </style>
+</head>
+<body>
+  <main>
+    <header>Bayline <small>Local setup · 127.0.0.1</small></header>
+    <h1>Connect Google</h1>
+    <p>Use one project named <b>Fleet Dispatcher</b> with billing disabled. Skip free trials, credits and paid upgrades. Use fictional fleet data.</p>
+    <form id="gemini">
+      <h2>1. Gemini API key</h2>
+      <div id="keyFields">
+        <p>In <a href="https://aistudio.google.com/apikey" target="_blank" rel="noreferrer">AI Studio</a>, create a key for the free project. Return here and paste the key below.</p>
+        <label>Gemini key<input type="password" name="key" autocomplete="off" required maxlength="512"></label>
+        <label><input type="checkbox" required name="free"> AI Studio shows Free tier and the project has no billing account.</label>
+        <p><small>Checks one fictional report using Gemini 3.1 Flash-Lite. A successful key is saved in the local .env file.</small></p>
+        <button>Check and save key</button>
+      </div>
+      <output aria-live="polite"></output>
+    </form>
+    <form id="google">
+      <h2>2. Gmail and Calendar</h2>
+      <div id="clientFields">
+        <ol>
+          <li>In Google Cloud, select <b>Fleet Dispatcher</b> on each page. Enable the <a href="https://console.cloud.google.com/apis/library/gmail.googleapis.com" target="_blank" rel="noreferrer">Gmail API</a> and <a href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com" target="_blank" rel="noreferrer">Google Calendar API</a>. Keep the default Standard tier.</li>
+          <li>Open <a href="https://console.cloud.google.com/auth/branding" target="_blank" rel="noreferrer">Google Auth Platform</a>. Choose Get started. Enter Fleet Dispatcher, your support email and contact email. Choose External for a personal Google account.</li>
+          <li>Keep the app in Testing. Under <a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noreferrer">Audience</a>, add your own account as a test user.</li>
+          <li>Under <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noreferrer">Clients</a>, create a <b>Desktop app</b> OAuth client named Bayline local. Download the JSON and select it below.</li>
+        </ol>
+        <div id="picker">
+          <label>Desktop client JSON<input type="file" name="client" required accept=".json,application/json"></label>
+          <label><input type="checkbox" name="manual"> Enter the desktop client details instead</label>
+          <div id="manualFields" hidden>
+            <label>Desktop client ID<input type="password" name="desktopId" autocomplete="off" disabled></label>
+            <label>Desktop client secret<input type="password" name="desktopSecret" autocomplete="off" disabled></label>
+          </div>
+        </div>
+        <label><input type="checkbox" required name="free"> I selected the project with billing disabled.</label>
+        <p><small>Google will ask to send mail and manage events on calendars you own. Use a dedicated test account. This step sends no mail and creates no events.</small></p>
+        <button>Continue to Google</button>
+      </div>
+      <output aria-live="polite"></output>
+    </form>
+    <p id="ready" hidden>Credentials saved. The dispatcher stays in demo mode until you configure your approved recipients and owner password and restart in live mode.</p>
+    <small>Setup expires in one hour. Keep all keys, JSON files and tokens private.</small>
+  </main>
+  <script nonce="__SESSION__">
+    const selector = id => document.getElementById(id)
+    const keyForm = selector('gemini')
+    const google = selector('google')
+    const fields = google.elements
+    fields.manual.onchange = () => {
+      const manual = fields.manual.checked
+      fields.client.required = !manual
+      fields.client.disabled = manual
+      selector('manualFields').hidden = !manual
+      for (const field of [fields.desktopId, fields.desktopSecret]) {
+        field.disabled = !manual
+        field.required = manual
+        if (!manual) field.value = ''
+      }
+    }
+    function message(form, text, failed = false) {
+      const out = form.querySelector('output')
+      out.textContent = text
+      out.className = failed ? 'error' : ''
+    }
+    async function refresh() {
+      const status = await (await fetch('/status')).json()
+      if (status.error) throw new Error(status.error)
+      if (status.gemini) {
+        selector('keyFields').hidden = true
+        message(keyForm, 'Gemini key saved locally.')
+      }
+      if (status.client) {
+        selector('picker').hidden = true
+        google.elements.client.required = false
+      }
+      if (status.connected) {
+        selector('clientFields').hidden = true
+        message(google, 'Gmail and Calendar authorization saved locally.')
+      }
+      selector('ready').hidden = !(status.gemini && status.connected)
+    }
+    async function submit(form, path, data) {
+      const button = form.querySelector('button')
+      button.disabled = true
+      message(form, 'Checking…')
+      try {
+        const response = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json',
+          'X-Setup': document.querySelector('script').nonce}, body:JSON.stringify(data)})
+        const result = await response.json()
+        if (!response.ok) throw new Error(result.error || 'Could not continue. Check the setup details.')
+        if (result.url) {
+          if (new URL(result.url).origin !== 'https://accounts.google.com') throw new Error('Unexpected sign-in address.')
+          location.assign(result.url)
+        } else {
+          form.reset()
+          await refresh()
+        }
+      } catch (error) { message(form, error.message, true) }
+      finally { button.disabled = false }
+    }
+    keyForm.onsubmit = event => {
+      event.preventDefault()
+      submit(keyForm, '/gemini', {key:keyForm.elements.key.value.trim(), free:keyForm.elements.free.checked})
+    }
+    google.onsubmit = async event => {
+      event.preventDefault()
+      if (keyForm.elements.key.value) return message(google, 'Save or clear the key before leaving this page.', true)
+      const manual = fields.manual.checked
+      const file = !manual && fields.client.files[0]
+      try {
+        if (file && file.size > 16384) throw new Error()
+        const client = manual ? {installed: {
+          client_id: fields.desktopId.value.trim(),
+          client_secret: fields.desktopSecret.value.trim(),
+        }} : file ? JSON.parse(await file.text()) : null
+        await submit(google, '/connect', {client, free:google.elements.free.checked})
+      } catch { message(google, 'Choose the downloaded desktop client JSON file.', true) }
+    }
+    const result = new URLSearchParams(location.search).get('result')
+    if (result && result !== 'connected') message(google, 'Authorization was cancelled or incomplete. Check the test account and both permissions before retrying.', true)
+    refresh().catch(e => message(keyForm, e.message, true))
+  </script>
+</body>
+</html>
