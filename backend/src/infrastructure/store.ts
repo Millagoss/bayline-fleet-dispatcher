@@ -2,9 +2,9 @@ import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
-import type { Config } from './config.js'
-import { RequestError, type Ticket } from './models.js'
-import { weekday, type Clock } from './time.js'
+import type { Config } from '../config.js'
+import { RequestError, type Ticket } from '../domain/models.js'
+import { weekday, type Clock } from '../domain/time.js'
 
 function readTicket(body: string): Ticket {
   const ticket: Ticket = JSON.parse(body)

@@ -1,5 +1,6 @@
 import { z } from 'zod'
-import type { Place } from './nearby.js'
+
+export type Place = { id: string; name: string; address: string; distance: number; estimate: number }
 
 export class RequestError extends Error {
   readonly status: number

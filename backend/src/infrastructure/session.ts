@@ -2,9 +2,9 @@ import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 import cookie from '@fastify/cookie'
 import type { FastifyInstance, FastifyRequest } from 'fastify'
 import { ZodError } from 'zod'
-import type { Config } from './config.js'
-import { login, RequestError } from './models.js'
-import { utc, type Clock } from './time.js'
+import type { Config } from '../config.js'
+import { login, RequestError } from '../domain/models.js'
+import { utc, type Clock } from '../domain/time.js'
 
 const hash = (s: string) => createHash('sha256').update(s).digest()
 const lifetime = 8 * 60 * 60
