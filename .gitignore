@@ -1,0 +1,12 @@
+/.env
+/data/
+/.pnpm-store/
+/node_modules/
+/backend/node_modules/
+/backend/dist/
+/web/node_modules/
+/web/dist/
+*.tsbuildinfo
+*client_secret*.json
+credentials.json
+token.json
