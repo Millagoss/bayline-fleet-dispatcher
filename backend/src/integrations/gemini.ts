@@ -1,8 +1,8 @@
 import { Temporal } from '@js-temporal/polyfill'
 import { z } from 'zod'
-import type { Config } from './config.js'
-import type { Plan } from './models.js'
-import { questionSet, questions } from './clarification.js'
+import type { Config } from '../config.js'
+import type { Plan } from '../domain/models.js'
+import { questionSet, questions } from '../dispatch/clarification.js'
 
 const intake = z.strictObject({
   category: z.string().max(50), summary: z.string().max(320), draft: z.string().max(1200),

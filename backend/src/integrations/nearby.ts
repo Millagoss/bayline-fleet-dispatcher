@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
-import { RequestError } from './models.js'
+import { RequestError, type Place } from '../domain/models.js'
 
 const point = z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)])
 type Point = z.infer<typeof point>
@@ -15,7 +15,6 @@ const feature = z.object({
 const collection = z.object({ features: z.array(z.unknown()) })
 export const area = z.string().trim().max(140).regex(/^[^\r\n]*$/)
 export const search = z.strictObject({ area: area.min(2) })
-export type Place = { id: string; name: string; address: string; distance: number; estimate: number }
 export type Result = { origin: string; places: Place[]; searchId: string }
 
 function place(id: string, name: string, address: string, km: number): Place {

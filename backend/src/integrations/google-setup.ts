@@ -5,7 +5,7 @@ import { parseEnv } from 'node:util'
 import cookie from '@fastify/cookie'
 import Fastify from 'fastify'
 import { z } from 'zod'
-import { demoConfig, root } from './config.js'
+import { demoConfig, root } from '../config.js'
 import { Gemini } from './gemini.js'
 
 const host = '127.0.0.1:8765'

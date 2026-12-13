@@ -1,11 +1,11 @@
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { z } from 'zod'
-import type { Config } from './config.js'
+import type { Config } from '../config.js'
 import { messageParts } from './email.js'
 import { Gemini } from './gemini.js'
-import { email, type RepairEvent } from './models.js'
-import { instant } from './time.js'
+import { email, type RepairEvent } from '../domain/models.js'
+import { instant } from '../domain/time.js'
 
 export class Uncertain extends Error {}
 export class Conflict extends Error {}
