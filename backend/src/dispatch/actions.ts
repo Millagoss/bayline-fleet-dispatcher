@@ -1,11 +1,11 @@
 import { createHash } from 'node:crypto'
-import { bestShop, overlaps, rank } from './decision.js'
-import { shopEmail } from './email.js'
+import { bestShop, overlaps, rank } from '../domain/decision.js'
+import { shopEmail } from '../integrations/email.js'
 import { record, refresh } from './followup.js'
-import { RequestError, type Approval, type RequestEmail, type Ticket } from './models.js'
-import { Conflict, Providers, SlotBusy, Uncertain, type Windows } from './providers.js'
-import type { Store } from './store.js'
-import { displayTime, hour, instant, utc } from './time.js'
+import { RequestError, type Approval, type RequestEmail, type Ticket } from '../domain/models.js'
+import { Conflict, Providers, SlotBusy, Uncertain, type Windows } from '../integrations/providers.js'
+import type { Store } from '../infrastructure/store.js'
+import { displayTime, hour, instant, utc } from '../domain/time.js'
 import { dollars, link, requireCurrent } from './workflow.js'
 
 function reserved(start: string, end: string, tickets: Ticket[]) {

@@ -1,9 +1,9 @@
 import { randomBytes } from 'node:crypto'
-import type { Config } from './config.js'
-import { safety } from './decision.js'
+import type { Config } from '../config.js'
+import { safety } from '../domain/decision.js'
 import { record } from './followup.js'
-import type { Ticket } from './models.js'
-import { hour, utc, weekday } from './time.js'
+import type { Ticket } from '../domain/models.js'
+import { hour, utc, weekday } from '../domain/time.js'
 
 export function createTicket(config: Config, now: number, report: string, urgent: boolean,
   id = randomBytes(4).toString('hex'), names: string[] = []): Ticket {

@@ -1,6 +1,6 @@
-import type { Ticket } from './models.js'
-import type { Store } from './store.js'
-import { hour, instant, utc } from './time.js'
+import type { Ticket } from '../domain/models.js'
+import type { Store } from '../infrastructure/store.js'
+import { hour, instant, utc } from '../domain/time.js'
 
 export function record(ticket: Ticket, now: number, actor: string, text: string) {
   ticket.history.unshift({ time: utc(now), actor, text })

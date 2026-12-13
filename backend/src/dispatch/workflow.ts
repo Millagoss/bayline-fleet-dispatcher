@@ -1,11 +1,11 @@
 import { isDeepStrictEqual } from 'node:util'
-import type { Config } from './config.js'
-import { rank } from './decision.js'
+import type { Config } from '../config.js'
+import { rank } from '../domain/decision.js'
 import { deadline, record, refresh } from './followup.js'
-import { RequestError, type QuoteInput, type Schedule, type Shop, type Ticket } from './models.js'
-import type { Store } from './store.js'
-import type { Result } from './nearby.js'
-import { hour, instant, localTime } from './time.js'
+import { RequestError, type QuoteInput, type Schedule, type Shop, type Ticket } from '../domain/models.js'
+import type { Store } from '../infrastructure/store.js'
+import type { Result } from '../integrations/nearby.js'
+import { hour, instant, localTime } from '../domain/time.js'
 
 export const dollars = (cents: number) => (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' })
 

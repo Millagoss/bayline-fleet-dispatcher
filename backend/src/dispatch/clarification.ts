@@ -1,8 +1,8 @@
 import { z } from 'zod'
-import { safetyReasons } from './decision.js'
+import { safetyReasons } from '../domain/decision.js'
 import { record } from './followup.js'
-import { RequestError, type Clarification, type ClarificationReply, type Ticket } from './models.js'
-import { hour, instant } from './time.js'
+import { RequestError, type Clarification, type ClarificationReply, type Ticket } from '../domain/models.js'
+import { hour, instant } from '../domain/time.js'
 
 // Gemini selects observations. Only reviewed wording and options reach the driver.
 function prompt(question: string, ...options: string[]) {
