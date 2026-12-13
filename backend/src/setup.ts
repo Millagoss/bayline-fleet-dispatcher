@@ -1,4 +1,4 @@
-import { createSetup, origin } from './google-setup.js'
+import { createSetup, origin } from './integrations/google-setup.js'
 
 try {
   const app = createSetup()

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { parseEnv } from 'node:util'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { createSetup, origin } from '../src/google-setup.js'
+import { createSetup, origin } from '../src/integrations/google-setup.js'
 
 const request = vi.fn<typeof fetch>()
 const host = new URL(origin).host
@@ -46,7 +46,7 @@ it('blocks invalid origins, forged requests and unconfirmed free tier without le
 })
 
 it('preserves the environment and refuses to overwrite a verified key', async () => {
-  const text = JSON.stringify({ category: 'Air', summary: 'Air conditioning', draft: 'Estimate please' })
+  const text = JSON.stringify({ category: 'Air', summary: 'Air conditioning', draft: 'Estimate please', questions: ['airflow', 'onset', 'frequency'] })
   request.mockResolvedValueOnce(Response.json({ candidates: [{ content: { parts: [{ text }] } }] }))
   expect((await post('/gemini', { key, free: true })).json()).toEqual({ ok: true })
   expect((await post('/gemini', { key, free: true })).statusCode).toBe(409)

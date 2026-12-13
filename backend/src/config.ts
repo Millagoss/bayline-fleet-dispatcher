@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { parseEnv } from 'node:util'
 import { z } from 'zod'
-import { email } from './models.js'
+import { email } from './domain/models.js'
 
 export const root = resolve(import.meta.dirname, '../..')
 export type Config = {
