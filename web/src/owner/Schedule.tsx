@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { BriefcaseBusiness, Pencil, Truck } from "lucide-react";
-import { cents, date, money } from "./api";
-import type { Panel } from "./Requests";
+import { cents, date, money } from "../shared/api";
+import type { Panel } from "./Panel";
 
 const states = ["available", "busy", "on hold", "missing equipment"];
 

@@ -14,49 +14,16 @@ import {
   api,
   date,
   money,
-  type Mutate,
   type Quote,
-  type Session,
   type Shop,
   type Ticket,
-} from "./api";
-import { QuoteFields, readQuote } from "./Public";
-import { ticketLink } from "./navigation";
+} from "../shared/api";
+import { QuoteFields, readQuote } from "../shared/QuoteFields";
+import { ticketLink } from "../navigation";
 import { Discovery, RemoveShop, ShopDistance, Transport } from "./Nearby";
 import { MailPreview } from "./MailPreview";
-
-export type Panel = {
-  t: Ticket;
-  zone: string;
-  mutate: Mutate;
-  busy: boolean;
-  mode: Session["mode"];
-};
-
-export function Resolve({ t, mutate, busy, index }: Panel & { index: number | 'booking' }) {
-  return (
-    <div className="warning stack">
-      <p>Delivery unknown. Check Sent mail before choosing an outcome.</p>
-      <div className="row">
-        {[true, false].map((sent) => (
-          <button
-            key={String(sent)}
-            disabled={busy}
-            onClick={() =>
-              mutate(
-                t.id + "/reconcile/" + index,
-                { sent },
-                "Recorded delivery check",
-              )
-            }
-          >
-            {sent ? "Found in Sent" : "Confirmed unsent"}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
+import type { Panel } from "./Panel";
+import { Resolve } from "./Resolve";
 
 function Paste({
   t,

@@ -7,12 +7,13 @@ import {
   RefreshCw,
   Sparkles,
 } from "lucide-react";
-import { api, date, money, type Availability } from "./api";
-import { Resolve, type Panel } from "./Requests";
+import { api, date, money, type Availability } from "../shared/api";
+import type { Panel } from "./Panel";
+import { Resolve } from "./Resolve";
 import { Schedule } from "./Schedule";
 import { Transport } from "./Nearby";
 import { MailPreview } from "./MailPreview";
-import { ticketLink } from "./navigation";
+import { ticketLink } from "../navigation";
 
 function Booking(props: Panel) {
   const { t, zone, busy, mutate, mode } = props;
