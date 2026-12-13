@@ -56,11 +56,11 @@ flowchart LR
 
 | Responsibility | Source |
 | --- | --- |
-| Driver and shop forms | [Public.tsx](web/src/Public.tsx), [Clarification.tsx](web/src/Clarification.tsx) |
-| Owner workflow | [Board.tsx](web/src/Board.tsx), [Nearby.tsx](web/src/Nearby.tsx), [Requests.tsx](web/src/Requests.tsx), [RepairPlan.tsx](web/src/RepairPlan.tsx) |
-| HTTP validation and persistence | [app.ts](backend/src/app.ts), [models.ts](backend/src/models.ts), [store.ts](backend/src/store.ts) |
-| Request lifecycle and ranking | [workflow.ts](backend/src/workflow.ts), [decision.ts](backend/src/decision.ts), [followup.ts](backend/src/followup.ts) |
-| External services | [gemini.ts](backend/src/gemini.ts), [nearby.ts](backend/src/nearby.ts), [actions.ts](backend/src/actions.ts), [providers.ts](backend/src/providers.ts) |
+| Driver and shop forms | [DriverReport.tsx](web/src/driver/DriverReport.tsx), [DriverReceipt.tsx](web/src/driver/DriverReceipt.tsx), [ShopReply.tsx](web/src/shop/ShopReply.tsx), [QuoteFields.tsx](web/src/shared/QuoteFields.tsx) |
+| Owner workflow | [Board.tsx](web/src/owner/Board.tsx), [Nearby.tsx](web/src/owner/Nearby.tsx), [Requests.tsx](web/src/owner/Requests.tsx), [RepairPlan.tsx](web/src/owner/RepairPlan.tsx) |
+| HTTP validation and persistence | [app.ts](backend/src/app.ts), [models.ts](backend/src/domain/models.ts), [store.ts](backend/src/infrastructure/store.ts) |
+| Request lifecycle and ranking | [workflow.ts](backend/src/dispatch/workflow.ts), [decision.ts](backend/src/domain/decision.ts), [followup.ts](backend/src/dispatch/followup.ts) |
+| External services | [gemini.ts](backend/src/integrations/gemini.ts), [nearby.ts](backend/src/integrations/nearby.ts), [actions.ts](backend/src/dispatch/actions.ts), [providers.ts](backend/src/integrations/providers.ts) |
 
 ## Operating boundaries
 

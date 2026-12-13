@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest'
-import { Nearby } from '../src/nearby.js'
+import { Nearby } from '../src/integrations/nearby.js'
 
 function feature(id: number, latitude: number, value = 'car_repair') {
   return {

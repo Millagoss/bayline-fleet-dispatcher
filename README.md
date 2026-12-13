@@ -93,6 +93,18 @@ A working installation can continue using its existing `.env`, `data/google-clie
 
 ## Engineering notes
 
-- Follow a request in `backend/src` from `app.ts` and `session.ts` through `workflow.ts` to `decision.ts`. The latter checks customer coverage and ranks the eligible shops. `actions.ts` claims each approved send or booking in `store.ts` before calling `providers.ts`. `gemini.ts` handles model requests. `followup.ts` checks deadlines at startup, every minute and on demand.
-- `web/src` separates owner, driver and shop screens. `api.ts` holds the typed client. The model may summarize a report, draft a message, extract a reply or explain a computed plan. It cannot release a hold, select recipients, override coverage or book.
+Start with [main.tsx](web/src/main.tsx) for the browser and [app.ts](backend/src/app.ts) for the HTTP server.
+
+| Folder | Responsibility |
+| --- | --- |
+| [web/src/driver](web/src/driver) | Driver report, location and follow-up questions |
+| [web/src/owner](web/src/owner) | Dispatch board, quote requests, transport and booking approval |
+| [web/src/shop](web/src/shop) | Private quote form for a repair shop |
+| [web/src/shared](web/src/shared) | Typed API client, quote fields and branding |
+| [backend/src/domain](backend/src/domain) | Data types, validation, time and repair ranking |
+| [backend/src/dispatch](backend/src/dispatch) | Ticket workflow, clarification, approval and reminders |
+| [backend/src/integrations](backend/src/integrations) | Gemini, Gmail, Calendar, shop discovery and email templates |
+| [backend/src/infrastructure](backend/src/infrastructure) | SQLite storage and session checks |
+
+- The model may summarize a report, draft a message, extract a reply or explain a computed plan. It cannot release a hold, select recipients, override coverage or book.
 - The scope is a local, single-owner prototype. It conservatively holds every reported vehicle for review. Physical return to service stays outside this workflow. No production identity system, public deployment, automatic inbox polling or paid fleet software is included. Reminders run while the server is on and catch up at startup. Avoid sharing private URLs, reports or tokens.
