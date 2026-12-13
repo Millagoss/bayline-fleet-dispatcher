@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, ArrowUpRight, ClipboardList } from 'lucide-react'
-import type { Ticket } from './api'
-import { ticketLink } from './navigation'
+import type { Ticket } from '../shared/api'
+import { ticketLink } from '../navigation'
 
 export function DriverLink({ url, onClick }: { url: string; onClick?: () => void }) {
   return (

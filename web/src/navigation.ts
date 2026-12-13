@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import type { Ticket } from './api'
+import type { Ticket } from './shared/api'
 
 export const tabs = ['report', 'requests', 'plan', 'history'] as const
 export type Tab = typeof tabs[number]

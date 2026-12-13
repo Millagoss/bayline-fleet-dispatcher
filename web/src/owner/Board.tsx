@@ -27,9 +27,9 @@ import {
   type Mutate,
   type Session,
   type Ticket,
-} from "./api";
-import { Brand } from "./Brand";
-import { OwnerClarification } from "./Clarification";
+} from "../shared/api";
+import { Brand } from "../shared/Brand";
+import { OwnerClarification } from "./OwnerClarification";
 import { DriverLink, IncomingReport } from "./DriverHandoff";
 import { RepairPlan } from "./RepairPlan";
 import { Requests } from "./Requests";
@@ -40,7 +40,7 @@ import {
   ticketLink,
   type Tab,
   type Route,
-} from "./navigation";
+} from "../navigation";
 
 const tabNames = {
   report: "Report",
